@@ -1,0 +1,12 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "gitdoc.enabled": true,
+    "java.import.exclusions": [
+        "**/clinic_now/android/**",
+        "**/clinic_now/ios/**",
+        "**/clinic_now/build/**",
+        "**/clinic_now/.dart_tool/**",
+        "**/clinic_now/backend/**"
+    ]
+}

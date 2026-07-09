@@ -1,0 +1,18 @@
+# clinic_now is its own git repository (has its own GitHub remote)
+clinic_now/
+
+# Maven build output
+backend/target/
+**/target/
+
+# H2 database runtime files (regenerated on each run)
+backend/data/*.db
+backend/data/*.trace.db
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
