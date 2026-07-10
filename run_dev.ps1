@@ -10,6 +10,7 @@ $FLUTTER_SDK   = "C:\Users\DELL GAMING\Documents\flutter_windows_3.41.5-stable\f
 $JAVA_HOME_VAL = "C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot"
 $MVN           = "C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\plugins\maven\lib\maven3\bin\mvn.cmd"
 $SAMSUNG_ID    = "R58R41QZAYL"
+$PROJECT_ALIAS = "P:\clinic_now"
 
 # ---- Fix 1: Map F: so dart executable has no spaces in its path ----
 if (-not (Test-Path "F:\")) {
@@ -26,6 +27,14 @@ if (-not (Test-Path "C:\pc")) {
 }
 $env:PUB_CACHE  = "C:\pc"
 $env:JAVA_HOME  = $JAVA_HOME_VAL
+
+# ---- Fix 3: Map P: so the Flutter project path has no spaces either ----
+if (-not (Test-Path "P:\")) {
+    subst P: $PSScriptRoot
+    Write-Host "Created P: -> $PSScriptRoot" -ForegroundColor Green
+} else {
+    Write-Host "P: drive already mapped" -ForegroundColor Green
+}
 
 # ---- API URL based on target ----
 if ($target -eq "phone") {
@@ -50,9 +59,13 @@ Start-Sleep -Seconds 20
 
 # ---- Start Flutter app ----
 Write-Host "Starting Flutter app (API=$API_BASE_URL)..." -ForegroundColor Cyan
-Set-Location "$PSScriptRoot\clinic_now"
-if ($target -eq "phone") {
-    & "F:\bin\flutter.bat" run -d $SAMSUNG_ID "--dart-define=API_BASE_URL=$API_BASE_URL"
-} else {
-    & "F:\bin\flutter.bat" run "--dart-define=API_BASE_URL=$API_BASE_URL"
+Push-Location $PROJECT_ALIAS
+try {
+    if ($target -eq "phone") {
+        & "F:\bin\flutter.bat" run -d $SAMSUNG_ID "--dart-define=API_BASE_URL=$API_BASE_URL"
+    } else {
+        & "F:\bin\flutter.bat" run "--dart-define=API_BASE_URL=$API_BASE_URL"
+    }
+} finally {
+    Pop-Location
 }
