@@ -39,7 +39,7 @@ public class SecurityConfig {
                     "/h2-console/**",
                     "/swagger-ui/**", "/swagger-ui.html",
                     "/v3/api-docs/**", "/v3/api-docs",
-                    "/ws/**"
+                    "/ws/**", "/ws-sockjs/**"
                 ).permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/clinics/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/queue/*/call", "/api/queue/*/done", "/api/queue/*/noshow").hasAnyRole("STAFF", "ADMIN")
